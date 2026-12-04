@@ -1,6 +1,6 @@
 // include/memory/memory_index.h
 //
-// YOU IMPLEMENT (src/memory/memory_index.cpp). Spec §4.3.
+// Spec §4.3.
 //
 // A binary search tree of memory records, keyed by id. The provided
 // MemoryStore uses it for remember (insert), forget (remove), and
@@ -57,30 +57,14 @@ public:
     void clear();
 
 private:
-    // ===== YOUR REPRESENTATION GOES HERE =====
-    // Suggested: a Node struct holding a MemoryRecord and left/right
-    // pointers, a root pointer, and a node count (below), plus helpers that
-    // you declare here and define in memory_index.cpp, for example:
-    //
-    //   static void        destroy(Node* n);              // post-order delete
-    //   static std::size_t height_of(const Node* n);
-    //   static void        in_order(const Node* n,
-    //                               const std::function<void(const MemoryRecord&)>& fn);
-    //   static Node*       remove_node(Node* n, std::uint64_t id, bool* removed);
-    //       // returns the new root of this subtree, so the caller writes
-    //       //   root_ = remove_node(root_, id, &removed);
-    //
-    // Clue: a static helper cannot touch count_. Change count_ in the public
-    // insert()/remove() instead, exactly once per success.
-    // Clue: in the .cpp, a helper that RETURNS Node* must be written
-    //   MemoryIndex::Node* MemoryIndex::remove_node(...)
-    // (plain "Node*" there gives "'Node' does not name a type").
-    struct Node {
+    struct Node { // uses bst node with a left and right child
         MemoryRecord rec;
         Node*        left = nullptr;
         Node*        right = nullptr;
     };
-
-    Node*       root_ = nullptr;
-    std::size_t count_ = 0;
+    static void destroyTree(Node* node); // uses zybooks postorder traversal like addkeystolist
+    static std::size_t heightOf(const Node* node); // this finds how many levels are below a node
+    static void inOrder(const Node* node, const std::function<void(const MemoryRecord&)>& visitorFunction); // uses zybooks bstinorder with a visitor function
+    Node*       root_ = nullptr; // this holds the top node of the tree
+    std::size_t count_ = 0; // this keeps track of how many records are stored
 };
